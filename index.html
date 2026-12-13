@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>全球职业能力地图 · 职图 Atlas</title>
+  <meta name="description" content="探索 132 个中文岗位、35 个岗位族、16 类能力和 14 种企业付费结果。比较岗位，完成九问自测，查询全球职业资料。">
+  <meta property="og:title" content="全球职业能力地图 · 职图 Atlas">
+  <meta property="og:image" content="https://wulinjun007.github.io/career-skill-atlas/assets/world.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{if(localStorage.getItem('atlas-theme')==='night')document.documentElement.dataset.night='true'}catch{}</script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要内容</a>
+  <header class="top">
+    <div class="wrap head">
+      <a class="brand" href="#explore" aria-label="职图 Atlas，首页"><img alt="" width="31" height="31" src="assets/icon.svg">职图 <span>Atlas</span></a>
+      <nav id="nav" aria-label="主要页面">
+        <a href="#explore">探索岗位</a>
+        <a href="#map">能力图谱</a>
+        <a href="#quiz">价值自测</a>
+        <a href="#paths">高效路径</a>
+        <a href="#lab">AI 工作台</a>
+        <a href="#resources">全球资源</a>
+      </nav>
+      <div class="headActions">
+        <a class="savedLink" aria-label="我的收藏" title="我的收藏" href="#saved"><i data-icon="Bookmark"></i><span>我的收藏</span><b id="savedN"></b></a>
+        <span class="vert"></span>
+        <button id="theme" class="tool" aria-label="切换明暗模式"></button>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单" class="tool"><i data-icon="Menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="explore">
+      <div class="hero">
+        <div class="wrap intro">
+          <div class="finder">
+            <h1>全球职业能力地图</h1>
+            <p class="lead">看懂岗位需要的能力，找到企业愿意付费的成果。</p>
+            <form id="search" role="search">
+              <i data-icon="Search"></i>
+              <input id="keyword" type="search" autocomplete="off" aria-label="搜索岗位、能力或关键词" placeholder="搜索岗位、能力或关键词">
+              <button type="button" id="clearQuery" class="tool" aria-label="清空搜索" title="清空搜索" hidden><i data-icon="CircleX"></i></button>
+              <button type="submit" class="primary">搜索</button>
+            </form>
+            <div class="hot"><span>热门搜索</span><button>产品经理</button><button>UX 设计</button><button>数据分析</button><button>AI 应用</button><button>供应链</button></div>
+          </div>
+          <div class="art" aria-hidden="true"><img id="earth" src="assets/world.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+        </div>
+      </div>
+      <div class="wrap results" id="results">
+        <div class="toolbar">
+          <div class="resultTitle"><h2>岗位探索</h2><span id="total" role="status"></span></div>
+          <div class="filters">
+            <div class="selectors" id="selectors"></div>
+            <div class="switch" role="group" aria-label="显示方式">
+              <button class="tool" title="卡片视图" aria-label="卡片视图" data-layout="grid"><i data-icon="LayoutGrid"></i></button>
+              <button class="tool" title="列表视图" aria-label="列表视图" data-layout="rows"><i data-icon="List"></i></button>
+            </div>
+          </div>
+        </div>
+        <div id="active"></div>
+        <div id="cards" class="cards"></div>
+        <div id="pager"></div>
+      </div>
+    </section>
+    <section id="map" class="wrap sub" hidden></section>
+    <section id="quiz" class="wrap sub" hidden></section>
+    <section id="paths" class="wrap sub" hidden></section>
+    <section id="lab" class="wrap sub" hidden></section>
+    <section id="resources" class="wrap sub" hidden></section>
+    <section id="saved" class="wrap sub" hidden></section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div>职图 Atlas <span>中文职业研究与能力自评</span></div>
+      <div><a href="#resources/index">职业索引</a><a href="#resources/about">数据说明</a><a href="https://github.com/wulinjun007/career-skill-atlas" target="_blank" rel="noopener noreferrer"><i data-icon="Github"></i> GitHub</a></div>
+    </div>
+  </footer>
+  <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>请开启 JavaScript 以使用岗位查询。</noscript>
+  <script src="assets/icons.js"></script>
+  <script src="catalog.js"></script>
+  <script src="roles.js"></script>
+  <script src="index-data.js"></script>
+  <script src="research.js"></script>
+  <script src="workflows.js"></script>
+  <script src="lab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
